@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --teal-dark: #10474e;
+  --teal-mid: #317584;
+  --teal-light: #3a8a9a;
+  --gold-dark: #c5a567;
+  --gold-light: #e1bd7b;
+  --red-dark: #571d1e;
+  --red-mid: #8a252f;
+  --rose-dark: #c56869;
+  --rose-light: #e3a1a1;
+  --bg-gradient: linear-gradient(135deg, #10474e 0%, #317584 100%);
+  --gold-gradient: linear-gradient(135deg, #c5a567 0%, #e1bd7b 100%);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(135deg, #10474e 0%, #317584 100%);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #10474e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c5a567;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Georgia', 'Times New Roman', serif;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #c5a567 0%, #e1bd7b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .vernaco-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(197, 165, 103, 0.3);
+    color: white;
+    padding: 12px 20px;
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+  }
+
+  .vernaco-input:focus {
+    border-color: rgba(225, 189, 123, 0.8);
+  }
+
+  .vernaco-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .vernaco-input option {
+    background: #10474e;
+    color: white;
+  }
+
+  .service-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .ticker-inner {
+    animation: ticker 35s linear infinite;
+    display: flex;
+    width: max-content;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Grain overlay */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1.2s ease forwards;
+  }
+}
+
+/* Keyframes — outside layers so they're always available */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
