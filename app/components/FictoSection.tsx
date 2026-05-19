@@ -71,27 +71,35 @@ export default function FictoSection() {
             Soyez le premier informé du lancement de Ficto.
           </p>
           {submitted ? (
-            <p className="text-sm tracking-widest" style={{ color: '#e1bd7b' }}>
-              ✦ Merci — vous serez informé au lancement !
-            </p>
+            <>
+              <p className="text-sm tracking-widest" style={{ color: '#e1bd7b' }}>
+                ✦ Merci — vous serez informé au lancement !
+              </p>
+              <p className="text-xs uppercase tracking-[0.4em] text-white/40 mt-3">
+                Vous recevrez une notification dès que Ficto est disponible.
+              </p>
+            </>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 max-w-lg mx-auto">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Votre adresse courriel"
-                className="vernaco-input flex-1 text-sm"
-                required
-              />
-              <button
-                type="submit"
-                className="px-8 py-3 text-sm font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
-                style={{ background: 'linear-gradient(135deg, #c5a567 0%, #e1bd7b 100%)', color: '#10474e' }}
-              >
-                {loading ? 'Envoi…' : "S'inscrire"}
-              </button>
-            </form>
+            <>
+              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-0 max-w-lg mx-auto">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Votre adresse courriel"
+                  className="vernaco-input flex-1 text-sm"
+                  required
+                />
+                <button
+                  type="submit"
+                  className="px-8 py-3 text-sm font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
+                  style={{ background: 'linear-gradient(135deg, #c5a567 0%, #e1bd7b 100%)', color: '#10474e' }}
+                >
+                  {loading ? 'Envoi…' : "S'inscrire"}
+                </button>
+              </form>
+              {error && <p className="text-xs text-rose-light mt-4">{error}</p>}
+            </>
           )}
         </div>
       </div>

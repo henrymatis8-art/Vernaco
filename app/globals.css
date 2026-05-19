@@ -118,6 +118,22 @@
   .animate-fade-in {
     animation: fadeIn 1.2s ease forwards;
   }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(90px) scale(0.98);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+    will-change: transform, opacity;
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .animate-scroll-intense {
+    animation: scrollIntense 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 }
 
 /* Keyframes — outside layers so they're always available */
@@ -139,6 +155,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes scrollIntense {
+  from {
+    opacity: 0;
+    transform: translateY(100px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 

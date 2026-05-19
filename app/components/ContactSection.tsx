@@ -80,7 +80,10 @@ export default function ContactSection() {
                   ✦
                 </div>
                 <h3 className="font-display text-2xl text-white mb-2">Message envoyé</h3>
-                <p className="text-white/50 text-sm">Nous vous répondrons dans les plus brefs délais.</p>
+                <p className="text-white/50 text-sm">Merci, votre message a bien été transmis.</p>
+                <p className="text-xs uppercase tracking-[0.4em] text-white/40 mt-3">
+                  Nous reviendrons vers vous sous 24h.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">

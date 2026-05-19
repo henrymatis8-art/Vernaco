@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import PageHeader from '../components/PageHeader';
 import Image from 'next/image';
+import ScrollReveal from '../components/ScrollReveal';
 
 export default function ContactPage() {
   const [form, setForm] = useState({ nom: '', email: '', entreprise: '', service: '', message: '' });
@@ -33,8 +34,9 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ background: 'linear-gradient(180deg, #10474e 0%, #0d3a41 100%)' }}>
-      <PageHeader
+    <ScrollReveal>
+      <div style={{ background: 'linear-gradient(180deg, #10474e 0%, #0d3a41 100%)' }}>
+        <PageHeader
         label="Travaillons ensemble"
         title="Contact"
         subtitle="Partagez votre vision avec nous. Nous vous répondrons dans les plus brefs délais."
@@ -133,6 +135,9 @@ export default function ContactPage() {
                 <p className="text-white/50 text-sm max-w-sm">
                   Merci pour votre message. Notre équipe vous contactera dans les plus brefs délais.
                 </p>
+                <p className="text-xs uppercase tracking-[0.4em] text-white/40 mt-4">
+                  Confirmation envoyée — nous reviendrons vers vous sous 24h.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
@@ -209,5 +214,6 @@ export default function ContactPage() {
         </div>
       </section>
     </div>
+    </ScrollReveal>
   );
 }
